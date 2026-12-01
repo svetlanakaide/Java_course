@@ -1,0 +1,31 @@
+package org.example.core;
+
+import org.example.api.DataService;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+
+public final class InMemoryDataService implements DataService {
+    private final Map<String, String> storage = new HashMap<>();
+
+    @Override
+    public Optional<String> findDataByKey(String key) {
+        Objects.requireNonNull(key, "key");
+        return Optional.ofNullable(storage.get(key));
+    }
+
+    @Override
+    public void saveData(String key, String data) {
+        Objects.requireNonNull(key, "key");
+        Objects.requireNonNull(data, "data");
+        storage.put(key, data);
+    }
+
+    @Override
+    public boolean deleteData(String key) {
+        Objects.requireNonNull(key, "key");
+        return storage.remove(key) != null;
+    }
+}
